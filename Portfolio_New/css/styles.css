@@ -1,0 +1,103 @@
+:root {
+    --bg-color: #ffffff;
+    --text-color: #212529;
+    --card-bg: #ffffff;
+    --nav-bg: #ffffff;
+    --primary-gradient: linear-gradient(315deg, #1e30f3 0%, #e21e70 100%);
+    --primary-soft: rgba(30, 48, 243, 0.1);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme='dark'] {
+    --bg-color: #0f172a;
+    --text-color: #f1f5f9;
+    --card-bg: #1e293b;
+    --nav-bg: #0f172a;
+}
+
+body {
+    background-color: var(--bg-color) !important;
+    color: var(--text-color) !important;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: var(--transition);
+    padding-top: 80px !important; /* Space for the fixed navbar */
+}
+
+/* --- 1. SOLID STICKY NAVBAR FIX --- */
+.navbar {
+    position: fixed !important;
+    top: 0 !important;
+    width: 100% !important;
+    background-color: var(--nav-bg) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+    z-index: 9999 !important;
+    transition: background-color 0.3s ease;
+}
+
+.nav-link { color: var(--text-color) !important; }
+
+/* --- 2. BACK TO TOP (STRICTLY RIGHT SIDE) --- */
+#backToTop {
+    position: fixed !important;
+    bottom: 30px !important;
+    right: 30px !important;
+    left: auto !important; /* Overrides any center/left alignment */
+    width: 50px !important;
+    height: 50px !important;
+    border-radius: 50% !important;
+    background: var(--primary-gradient) !important;
+    color: white !important;
+    border: none !important;
+    display: none; /* JS will change this to flex */
+    z-index: 10000 !important;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3) !important;
+    cursor: pointer !important;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- 3. SUCCESS NOTIFICATION (RIGHT POPUP) --- */
+#formSuccess {
+    position: fixed !important;
+    bottom: 25px !important;
+    right: 25px !important;
+    z-index: 10001 !important;
+    min-width: 280px;
+    border-radius: 12px;
+    border: none !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2) !important;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* Utility Styles */
+.text-gradient {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.bg-primary-soft { background-color: var(--primary-soft) !important; }
+
+.project-card {
+    background-color: var(--card-bg);
+    border: none;
+    border-radius: 1.25rem;
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+}
+
+.profile-img {
+    width: 320px;
+    height: 320px;
+    object-fit: cover;
+    border: 8px solid var(--primary-soft);
+}
